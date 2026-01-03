@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="certifications.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Certifications - Deep Yadav</title>
+</head>
+
+<body>
+    <div class="grid-class"><img class="grid-gradient" src="images/gradient.png" alt="grid_bg_image"></div>
+    <div class="grid-blur"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <h1 data-aos="fade-down" data-aos-duration="1500">Deep <span>Yadav</span></h1>
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-link" id="navLink">
+                <li data-aos="fade-down" data-aos-duration="1500"><a href="index.html">Back to Home</a></li>
+                <li data-aos="fade-down" data-aos-duration="2000"><a href="index.html#skill">Skills</a></li>
+                <li data-aos="fade-down" data-aos-duration="2500"><a href="index.html#projects">Projects</a></li>
+                <li data-aos="fade-down" data-aos-duration="2700"><a href="index.html#experience">Experience</a></li>
+                <li data-aos="fade-down" data-aos-duration="3000"><a href="index.html#education">Education</a></li>
+                <li class="contact-link" data-aos="fade-down" data-aos-duration="3000"><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="certifications-section">
+            <div class="certifications-header" data-aos="fade-down" data-aos-duration="1500">
+                <h1><span>C</span>ertifications & <span>A</span>chievements</h1>
+                <p>Professional certifications and achievements that showcase my expertise and dedication to continuous learning.</p>
+            </div>
+
+            <div class="certificates-grid">
+                <!-- Certificate 1 -->
+                <div class="certificate-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="certificate-image-wrapper" onclick="openCertificate('certificates/Certificate_unified.jpg')">
+                        <img src="certificates/Certificate_unified.jpg" alt="Unified Certificate">
+                    </div>
+                    <div class="certificate-info">
+                        <h3>Unified Certificate</h3>
+                        <p class="certificate-issuer"><i class="fas fa-certificate"></i> Issuing Organization</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="certificate-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="certificate-image-wrapper" onclick="openCertificate('certificates/certificate_wwctf.jpeg')">
+                        <img src="certificates/certificate_wwctf.jpeg" alt="WWCTF Certificate">
+                    </div>
+                    <div class="certificate-info">
+                        <h3>WWCTF Certification</h3>
+                        <p class="certificate-issuer"><i class="fas fa-certificate"></i> WWCTF</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 3 -->
+                <div class="certificate-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="certificate-image-wrapper" onclick="openCertificate('certificates/eCertificate-Oracle.jpg')">
+                        <img src="certificates/eCertificate-Oracle.jpg" alt="Oracle Certificate">
+                    </div>
+                    <div class="certificate-info">
+                        <h3>Oracle Certification</h3>
+                        <p class="certificate-issuer"><i class="fas fa-certificate"></i> Oracle</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Right Background Decoration -->
+    <div class="bottom-right-decoration"></div>
+
+    <!-- Certificate Modal -->
+    <div class="certificate-modal" id="certificateModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="Certificate">
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLink = document.getElementById('navLink');
+
+        hamburger.addEventListener('click', () => {
+            navLink.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-link a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLink.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Certificate modal
+        function openCertificate(imageSrc) {
+            const modal = document.getElementById('certificateModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageSrc;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('certificateModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>
